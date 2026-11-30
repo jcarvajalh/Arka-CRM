@@ -7,7 +7,7 @@ import NewClientModal from './NewClientModal';
 import EditClientModal from './EditClientModal';
 import { supabase } from '../../lib/supabase/client';
 import { showToast } from '../../lib/toast';
-import { formatDate } from '../../lib/format';
+import { formatDate, todayISO } from '../../lib/format';
 import type { Client, ClientStatus } from '../../lib/types';
 
 export type ClientsView = 'con-web' | 'sin-web' | 'ganados' | 'finalizados';
@@ -185,7 +185,8 @@ export default function ClientsTable({ view }: Props) {
       if (!confirmed) return;
     }
 
-    const { error } = await supabase.from('clients').update({ status }).eq('id', client.id);
+    const date = todayISO();
+    const { error } = await supabase.from('clients').update({ status, date }).eq('id', client.id);
 
     if (error) {
       showToast('No se pudo actualizar el estado.', 'error');
@@ -193,7 +194,7 @@ export default function ClientsTable({ view }: Props) {
     }
 
     setClients((prev) =>
-      prev.map((c) => (c.id === client.id ? { ...c, status } : c)).filter((c) => matchesView(c, view))
+      prev.map((c) => (c.id === client.id ? { ...c, status, date } : c)).filter((c) => matchesView(c, view))
     );
 
     if (status === 'Ganado') {

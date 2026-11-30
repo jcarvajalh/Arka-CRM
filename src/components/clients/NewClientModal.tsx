@@ -3,6 +3,7 @@ import Modal from '../ui/Modal';
 import ContactChannelFields, { channelToColumns, type ChannelValue } from './ContactChannelFields';
 import { supabase } from '../../lib/supabase/client';
 import { showToast } from '../../lib/toast';
+import { todayISO } from '../../lib/format';
 import {
   CLIENT_STATUSES,
   DEFAULT_BACKLOG_WITH_WEBSITE,
@@ -17,7 +18,6 @@ interface Props {
   onCreated: () => void;
 }
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
 
 const inputClass =
   'w-full rounded-md border border-[var(--border-subtle)] bg-transparent px-3 py-2 text-sm outline-none focus:border-[#006aff]';

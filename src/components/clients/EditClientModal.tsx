@@ -3,6 +3,7 @@ import Modal from '../ui/Modal';
 import ContactChannelFields, { channelToColumns, type ChannelValue } from './ContactChannelFields';
 import { supabase } from '../../lib/supabase/client';
 import { showToast } from '../../lib/toast';
+import { todayISO } from '../../lib/format';
 import {
   CLIENT_STATUSES,
   type Client,
@@ -156,7 +157,11 @@ export default function EditClientModal({ client, onClose, onSaved }: Props) {
             <label className={labelClass}>Estado</label>
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value as ClientStatus)}
+              onChange={(e) => {
+                const next = e.target.value as ClientStatus;
+                setStatus(next);
+                if (next !== client.status) setDate(todayISO());
+              }}
               className={inputClass}
             >
               {CLIENT_STATUSES.map((s) => (
