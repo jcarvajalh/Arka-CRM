@@ -27,11 +27,13 @@ export default function EditClientModal({ client, onClose, onSaved }: Props) {
     channel: client.contact_channel ?? 'WhatsApp',
     detail: client.contact_detail ?? '',
     message: client.contact_message ?? '',
+    followup: client.contact_followup ?? undefined,
   });
   const [channel2, setChannel2] = useState<ChannelValue>({
     channel: client.contact_channel_2 ?? '',
     detail: client.contact_detail_2 ?? '',
     message: client.contact_message_2 ?? '',
+    followup: client.contact_followup_2 ?? undefined,
   });
   const [city, setCity] = useState(client.city ?? '');
   const [hasWebsite, setHasWebsite] = useState(client.has_website);

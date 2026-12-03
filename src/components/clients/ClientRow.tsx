@@ -20,22 +20,26 @@ function ChannelCell({
   channel,
   detail,
   message,
+  followup,
 }: {
   channel: ContactChannel | null;
   detail: string | null;
   message: string | null;
+  followup?: string | null;
 }) {
   if (!channel) return <span className="text-[var(--text-secondary)]">—</span>;
   const Icon = CHANNEL_ICONS[channel];
+  const tooltip = [message && `Mensaje enviado:\n${message}`, followup && `Seguimiento:\n${followup}`]
+    .filter(Boolean)
+    .join('\n\n');
   return (
-    <div className="flex flex-col items-start gap-1" title={message ? `Mensaje enviado:
-${message}` : undefined}>
+    <div className="flex flex-col items-start gap-1" title={tooltip || undefined}>
       <span
         className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${CHANNEL_STYLES[channel]}`}
       >
         <Icon size={12} />
         {channel}
-        {message && <FileText size={11} className="opacity-70" />}
+        {tooltip && <FileText size={11} className="opacity-70" />}
       </span>
       {detail && <span className="whitespace-nowrap text-xs text-[var(--text-secondary)]">{detail}</span>}
     </div>
@@ -89,13 +93,19 @@ export default function ClientRow({
       </td>
       <td className="whitespace-nowrap px-4 py-3 text-[var(--text-secondary)]">{client.city || '—'}</td>
       <td className="px-4 py-3">
-        <ChannelCell channel={client.contact_channel} detail={client.contact_detail} message={client.contact_message} />
+        <ChannelCell
+          channel={client.contact_channel}
+          detail={client.contact_detail}
+          message={client.contact_message}
+          followup={client.contact_followup}
+        />
       </td>
       <td className="px-4 py-3">
         <ChannelCell
           channel={client.contact_channel_2}
           detail={client.contact_detail_2}
           message={client.contact_message_2}
+          followup={client.contact_followup_2}
         />
       </td>
       <td className="whitespace-nowrap px-4 py-3">

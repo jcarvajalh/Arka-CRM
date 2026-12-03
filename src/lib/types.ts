@@ -30,9 +30,11 @@ export interface Client {
   contact_channel: ContactChannel | null;
   contact_detail: string | null;
   contact_message: string | null;
+  contact_followup?: string | null;
   contact_channel_2: ContactChannel | null;
   contact_detail_2: string | null;
   contact_message_2: string | null;
+  contact_followup_2?: string | null;
   city: string | null;
   status: ClientStatus;
   date: string | null;

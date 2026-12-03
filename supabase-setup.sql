@@ -21,9 +21,11 @@ create table if not exists clients (
   contact_channel text check (contact_channel in ('WhatsApp', 'Instagram', 'Correo')),
   contact_detail text,
   contact_message text,
+  contact_followup text,
   contact_channel_2 text check (contact_channel_2 in ('WhatsApp', 'Instagram', 'Correo')),
   contact_detail_2 text,
   contact_message_2 text,
+  contact_followup_2 text,
   city text,
   status text not null default 'Prospecto' check (status in (
     'Prospecto',
